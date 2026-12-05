@@ -1,0 +1,8 @@
+<% if (errors && errors.length) { %>
+  <div class="alert" role="alert">
+    <p>Fix the following and try again:</p>
+    <ul>
+      <% errors.forEach(function (e) { %><li><%= e %></li><% }) %>
+    </ul>
+  </div>
+<% } %>

@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+
+<h1>Edit note</h1>
+<%- include('partials/errors', { errors: errors }) %>
+
+<form action="/notes/<%= note.id %>?_method=PUT" method="POST" class="form">
+  <%- include('partials/form-fields', { note: note }) %>
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a class="btn" href="/notes/<%= note.id %>">Cancel</a>
+  </div>
+</form>
+
+<%- include('partials/footer') %>

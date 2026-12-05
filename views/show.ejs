@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<article class="note">
+  <h1><%= note.title %></h1>
+  <time datetime="<%= note.createdAt.toISOString() %>">
+    Created <%= note.createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %>
+  </time>
+  <p class="note-body"><%= note.body %></p>
+</article>
+
+<div class="actions">
+  <a class="btn btn-primary" href="/notes/<%= note.id %>/edit">Edit note</a>
+  <form action="/notes/<%= note.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this note? This cannot be undone.');">
+    <button type="submit" class="btn btn-danger">Delete note</button>
+  </form>
+  <a class="btn" href="/notes">Back to notes</a>
+</div>
+
+<%- include('partials/footer') %>
