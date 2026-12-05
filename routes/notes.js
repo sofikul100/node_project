@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Note = require('../models/Note');
+const Attendance = require('../models/Attendance');
 
 const router = express.Router();
 
@@ -20,88 +21,152 @@ function validationMessages(err) {
 }
 
 // List
-router.get(
-  '/',
-  wrap(async (req, res) => {
-    const notes = await Note.find().sort({ createdAt: -1 });
-    res.render('index', { title: 'Notes', notes });
-  })
-);
+router.get('/', async (req, res) => {
+    try {
+        const records = await Attendance.find().sort({ date: 1 });
+
+        res.render("index", {
+            title: "Attendance Report",
+            records
+        });
+
+    } catch (error) {
+        console.error("Report Error:", error);
+        res.status(500).send("Unable to load attendance report.");
+    }
+});
 
 // New form
 router.get('/new', (req, res) => {
   res.render('new', { title: 'New note', note: {}, errors: [] });
 });
 
-// Create
 router.post(
-  '/',
-  wrap(async (req, res) => {
-    const { title, body } = req.body;
-    try {
-      await Note.create({ title, body });
-      res.redirect('/notes');
-    } catch (err) {
-      if (err.name !== 'ValidationError') throw err;
-      res.status(400).render('new', {
-        title: 'New note',
-        note: { title, body },
-        errors: validationMessages(err),
-      });
-    }
-  })
+    "/save",
+    wrap(async (req, res) => {
+
+        const {
+            date,
+            day_type,
+            floor_in,
+            floor_out,
+            head_office_in,
+            head_office_out,
+            security,
+            transport,
+            fkl,
+            dpqsl,
+            unit2,
+            remarks
+        } = req.body;
+
+        console.log("Attendance Data:", req.body);
+
+        // Validate required fields
+        if (!date || !day_type) {
+            return res.status(400).send("Date and Day Type are required!");
+        }
+
+        // Validate date format
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+            return res.status(400).send("Invalid date format!");
+        }
+
+        // Default attendance data
+        const attendanceData = {
+            date,
+            day_type,
+
+            floor_in: "",
+            floor_out: "",
+            head_office_in: "",
+            head_office_out: "",
+
+            security: "",
+            transport: "",
+
+            fkl: "",
+            dpqsl: "",
+            unit2: "",
+
+            remarks: ""
+        };
+
+        // Working Day
+        if (day_type === "working") {
+
+            const allowedStatuses = [
+                "pending",
+                "done",
+                "send_to_audit"
+            ];
+
+            const fields = [
+                "floor_in",
+                "floor_out",
+                "head_office_in",
+                "head_office_out",
+                "security",
+                "transport",
+                "fkl",
+                "dpqsl",
+                "unit2"
+            ];
+
+            // Validate attendance statuses
+            for (const field of fields) {
+
+                if (!allowedStatuses.includes(req.body[field])) {
+                    return res.status(400).send(
+                        `Invalid attendance status: ${field}`
+                    );
+                }
+
+                attendanceData[field] = req.body[field];
+            }
+
+            attendanceData.remarks = remarks || "";
+        }
+
+        // Weekly or General Holiday
+        else if (
+            day_type === "weekly_holiday" ||
+            day_type === "general_holiday"
+        ) {
+
+            // All attendance fields and remarks remain empty
+
+        }
+
+        // Invalid Day Type
+        else {
+            return res.status(400).send("Invalid Day Type!");
+        }
+
+        // Save or update by date
+        await Attendance.findOneAndUpdate(
+            { date: date },
+            { $set: attendanceData },
+            {
+                new: true,
+                upsert: true,
+                runValidators: true,
+                setDefaultsOnInsert: true
+            }
+        );
+
+        console.log("Attendance Saved Successfully!");
+
+        // Redirect
+        res.redirect("/notes/new");
+
+    })
 );
 
-// Show
-router.get(
-  '/:id',
-  wrap(async (req, res) => {
-    const note = await findNote(req, res);
-    if (note) res.render('show', { title: note.title, note });
-  })
-);
 
-// Edit form
-router.get(
-  '/:id/edit',
-  wrap(async (req, res) => {
-    const note = await findNote(req, res);
-    if (note) res.render('edit', { title: 'Edit note', note, errors: [] });
-  })
-);
 
-// Update
-router.put(
-  '/:id',
-  wrap(async (req, res) => {
-    const note = await findNote(req, res);
-    if (!note) return;
-    note.title = req.body.title;
-    note.body = req.body.body;
-    try {
-      await note.save();
-      res.redirect(`/notes/${note.id}`);
-    } catch (err) {
-      if (err.name !== 'ValidationError') throw err;
-      res.status(400).render('edit', {
-        title: 'Edit note',
-        note,
-        errors: validationMessages(err),
-      });
-    }
-  })
-);
 
-// Delete
-router.delete(
-  '/:id',
-  wrap(async (req, res) => {
-    if (mongoose.isValidObjectId(req.params.id)) {
-      await Note.findByIdAndDelete(req.params.id);
-    }
-    res.redirect('/notes');
-  })
-);
+
 
 module.exports = router;
 

@@ -1,7 +1,106 @@
+
 <%- include('partials/header') %>
 
+<div class="report-container">
 
-<h1> Main </h1>
+    <div class="report-header">
+        <h1>DEBONAIR LIMITED</h1>
+        <h2>& ORBITEX KNITWEAR LIMITED</h2>
+        <p>GORAT, ZIRABO, ASHULIA, DHAKA-1341</p>
+        <div class="header-line"></div>
+        <h3>ATTENDANCE REPORT</h3>
+        <span>DAILY ATTENDANCE STATUS</span>
+    </div>
 
+    <div class="report-info">
+        <h2>Attendance Records</h2>
+        <span>Total Records: <%= records.length %></span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="attendance-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Day Type</th>
+                    <th>Floor In</th>
+                    <th>Floor Out</th>
+                    <th>Head Office In</th>
+                    <th>Head Office Out</th>
+                    <th>Security</th>
+                    <th>Transport</th>
+                    <th>FKL</th>
+                    <th>DPQSL</th>
+                    <th>Unit 2</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% records.forEach(record => { %>
+
+                    <tr>
+                        <td class="date-cell">
+                            <%= record.date %>
+                        </td>
+
+                        <td>
+                            <% if (record.day_type === "working") { %>
+                                <span class="day-badge working">
+                                    WORKING
+                                </span>
+                            <% } else if (record.day_type === "weekly_holiday") { %>
+                                <span class="day-badge weekly">
+                                    WEEKLY HOLIDAY
+                                </span>
+                            <% } else { %>
+                                <span class="day-badge general">
+                                    GENERAL HOLIDAY
+                                </span>
+                            <% } %>
+                        </td>
+
+                        <% if (record.day_type !== "working") { %>
+
+                            <td colspan="9" class="holiday-cell">
+                                <span>HOLIDAY</span>
+                            </td>
+
+                        <% } else { %>
+
+                            <% 
+                            const fields = [
+                                "floor_in", "floor_out",
+                                "head_office_in", "head_office_out",
+                                "security", "transport",
+                                "fkl", "dpqsl", "unit2"
+                            ];
+                            %>
+
+                            <% fields.forEach(field => { %>
+                                <td>
+                                    <span class="status <%= record[field] %>">
+                                        <%= record[field] === "send_to_audit"
+                                            ? "SEND TO AUDIT"
+                                            : record[field].toUpperCase() %>
+                                    </span>
+                                </td>
+                            <% }) %>
+
+                        <% } %>
+
+                        <td class="remarks-cell">
+                            <%= record.remarks && record.remarks.trim()
+                                ? record.remarks.trim()
+                                : "—" %>
+                        </td>
+                    </tr>
+
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+</div>
 
 <%- include('partials/footer') %>

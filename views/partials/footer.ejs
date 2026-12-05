@@ -1,5 +1,60 @@
   </main>
 
   <h1>Footer</h1>
+
+   <script>
+
+        const dayType = document.getElementById("day_type");
+
+        const attendanceFields = [
+            "floor_in",
+            "floor_out",
+            "head_office_in",
+            "head_office_out",
+            "security",
+            "transport",
+            "fkl",
+            "dpqsl",
+            "unit2"
+        ];
+
+        function handleDayType() {
+
+            const isHoliday = dayType.value !== "working";
+
+            attendanceFields.forEach(id => {
+
+                const field = document.getElementById(id);
+
+                field.disabled = isHoliday;
+
+                if (isHoliday) {
+                    field.value = "pending";
+                }
+
+            });
+
+            const remarks = document.getElementById("remarks");
+
+            remarks.disabled = isHoliday;
+
+            if (isHoliday) {
+                remarks.value = "";
+            }
+
+        }
+
+        // Detect day type changes
+        dayType.addEventListener("change", handleDayType);
+
+        // Run when page loads
+        handleDayType();
+
+        // Restore correct behavior after clearing the form
+        document.querySelector("form").addEventListener("reset", () => {
+            setTimeout(handleDayType, 0);
+        });
+
+    </script>
 </body>
 </html>

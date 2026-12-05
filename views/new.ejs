@@ -1,14 +1,198 @@
 <%- include('partials/header') %>
 
-<h1>New note.....OR New Data </h1>
-<%- include('partials/errors', { errors: errors }) %>
 
-<form action="/notes" method="POST" class="form">
-  <%- include('partials/form-fields', { note: note }) %>
-  <div class="actions">
-    <button type="submit" class="btn btn-primary">Save note</button>
-    <a class="btn" href="/notes">Cancel</a>
-  </div>
-</form>
+    <%- include('partials/errors', { errors: errors }) %>
 
-<%- include('partials/footer') %>
+        <div class="background-circle circle-one"></div>
+        <div class="background-circle circle-two"></div>
+
+        <div class="container">
+
+            <header class="header">
+                <div class="logo">🏢</div>
+
+                <h1>DEBONAIR LIMITED<br>
+                    & ORBITEX KNITWEAR LIMITED</h1>
+
+                <p>GORAT, ZIRABO, ASHULIA, DHAKA-1341</p>
+
+                <h2>ATTENDANCE STATUS</h2>
+            </header>
+
+            <div class="form-card">
+
+                <form action="/notes/save" method="POST">
+
+            <!-- DAILY INFORMATION -->
+            <div class="section-heading">
+                DAILY INFORMATION
+            </div>
+
+            <div class="basic-grid">
+
+                <div class="field">
+                    <label for="date">DATE</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="field">
+                    <label for="day_type">DAY TYPE</label>
+
+                    <select id="day_type" name="day_type" required>
+                        <option value="working">Working Day</option>
+                        <option value="weekly_holiday">Weekly Holiday</option>
+                        <option value="general_holiday">General Holiday</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+
+            <!-- ATTENDANCE TRACKING -->
+            <div class="section-heading">
+                ATTENDANCE TRACKING
+            </div>
+
+            <div class="attendance-grid">
+
+                <div class="attendance-item">
+                    <label for="floor_in">FLOOR ATTENDANCE - IN</label>
+
+                    <select id="floor_in" name="floor_in">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="floor_out">FLOOR ATTENDANCE - OUT</label>
+
+                    <select id="floor_out" name="floor_out">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="head_office_in">HEAD OFFICE - IN</label>
+
+                    <select id="head_office_in" name="head_office_in">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="head_office_out">HEAD OFFICE - OUT</label>
+
+                    <select id="head_office_out" name="head_office_out">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="security">SECURITY</label>
+
+                    <select id="security" name="security">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="transport">TRANSPORT</label>
+
+                    <select id="transport" name="transport">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="fkl">FKL ATTENDANCE</label>
+
+                    <select id="fkl" name="fkl">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="dpqsl">DPQSL</label>
+
+                    <select id="dpqsl" name="dpqsl">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+
+                <div class="attendance-item">
+                    <label for="unit2">UNIT-2</label>
+
+                    <select id="unit2" name="unit2">
+                        <option value="pending">Pending</option>
+                        <option value="done">Done</option>
+                        <option value="send_to_audit">Send to Audit</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+
+            <!-- ADDITIONAL INFORMATION -->
+            <div class="section-heading">
+                ADDITIONAL INFORMATION
+            </div>
+
+            <div class="field">
+                <label for="remarks">REMARKS</label>
+
+                <textarea
+                    id="remarks"
+                    name="remarks"
+                    rows="3"
+                    placeholder="Write your remarks here...">
+                </textarea>
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="button-group">
+
+                <button type="submit" class="save-btn">
+                    ✓ &nbsp; SAVE ATTENDANCE
+                </button>
+
+                <button type="reset" class="clear-btn">
+                    ↻ &nbsp; CLEAR FORM
+                </button>
+
+            </div>
+
+        </form>
+
+            </div>
+
+        </div>
+        <%- include('partials/footer') %>
