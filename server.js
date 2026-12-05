@@ -22,6 +22,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Health check (used by Render)
 app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
 
+
+
 // Routes
 app.get('/', (req, res) => res.redirect('/notes'));
 app.use('/notes', noteRoutes);

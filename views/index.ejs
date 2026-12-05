@@ -1,28 +1,7 @@
 <%- include('partials/header') %>
 
-<h1>Your notes</h1>
 
-<% if (notes.length === 0) { %>
-  <div class="empty">
-    <p>You have no notes yet.</p>
-    <a class="btn btn-primary" href="/notes/new">Write your first note AND Keep it store parmanently</a>
-  </div>
-<% } else { %>
-  <ul class="note-list">
-    <% notes.forEach(function (note) { %>
-      <li class="note-item">
-        <a href="/notes/<%= note.id %>">
-          <h2><%= note.title %></h2>
-          <% if (note.body) { %>
-            <p><%= note.body.length > 140 ? note.body.slice(0, 140) + '…' : note.body %></p>
-          <% } %>
-          <time datetime="<%= note.createdAt.toISOString() %>">
-            <%= note.createdAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) %>
-          </time>
-        </a>
-      </li>
-    <% }) %>
-  </ul>
-<% } %>
+<h1> Main </h1>
+
 
 <%- include('partials/footer') %>
